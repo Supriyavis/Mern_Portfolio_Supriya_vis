@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supriya Vishwakarma — Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+      line-height: 1.4;
+      font-size: 9.8pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .print-bar {
+      max-width: 210mm;
+      margin: 14px auto -10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .print-btn {
+      background: #1e1b4b;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 27, 75, 0.25);
+    }
+
+    .print-btn:hover {
+      background: #312e81;
+    }
+
+    .page {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 24px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-top: 5px solid #1e1b4b;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-top: none;
+        max-width: 100%;
+        min-height: auto;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 21pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .header-contact {
+      margin-top: 4px;
+      font-size: 9pt;
+      color: #475569;
+    }
+
+    .header-contact a {
+      color: #3730a3;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #1e1b4b;
+      border-bottom: 1.5px solid #c7d2fe;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .summary {
+      font-size: 9.2pt;
+      color: #334155;
+      line-height: 1.44;
+    }
+
+    /* ENTRY */
+    .entry {
+      margin-bottom: 7px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8.9pt;
+      color: #475569;
+      font-style: italic;
+      margin-top: 1px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.6pt;
+      color: #0f172a;
+    }
+
+    .entry-subtitle {
+      font-weight: 600;
+      font-size: 9pt;
+      color: #4338ca;
+    }
+
+    .entry-meta {
+      font-size: 8.6pt;
+      color: #475569;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .entry-link {
+      font-size: 8.6pt;
+      color: #3730a3;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .entry-link:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      padding-left: 16px;
+      margin-top: 3px;
+    }
+
+    li {
+      font-size: 9pt;
+      color: #334155;
+      margin-bottom: 2px;
+      line-height: 1.38;
+    }
+
+    li strong {
+      color: #0f172a;
+    }
+
+    /* SKILLS */
+    .skills-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 2px;
+    }
+
+    .skills-list li {
+      margin-bottom: 2.5px;
+      font-size: 9pt;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* ACHIEVEMENTS */
+    .ach-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 2px;
+    }
+
+    .ach-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 3px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .ach-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #4338ca;
+      font-weight: bold;
+    }
+
+    .ach-date {
+      font-size: 8.5pt;
+      color: #475569;
+      font-style: italic;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <button class="print-btn" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Supriya Vishwakarma</h1>
+      <div class="header-contact">
+        <a href="mailto:supriyavishwakarma974@gmail.com">supriyavishwakarma974@gmail.com</a>
+        &nbsp;|&nbsp; +91 9026559766
+        &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/supriya-vishwakarma-937b8b288" target="_blank">LinkedIn</a>
+        &nbsp;|&nbsp; <a href="https://github.com/Supriyavis" target="_blank">GitHub</a>
+      </div>
+    </header>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary">
+        B.Tech (Computer Science) graduate (2026) and Gold Medalist from Hon'ble Defence Minister Rajnath Singh for Best Student in Computer Science &amp; Engineering. Hands-on experience in full-stack web development using the MERN stack; skilled in Java, Python, JavaScript, DSA, and OOP, with a passion for building scalable applications as an SDE or Full-Stack Developer.
+      </p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Frontend Engineer Intern</span>
+          <span class="entry-meta">Aug 2025 &ndash; Sep 2025</span>
+        </div>
+        <div class="entry-sub-row">
+          <span>Vislona</span>
+          <span>Remote</span>
+        </div>
+        <ul>
+          <li>Developed responsive, cross-browser web user interfaces using HTML5, CSS3, JavaScript, and React.js as part of a collaborative frontend team.</li>
+          <li>Partnered with cross-functional teams (design, backend, product) to improve UI/UX and streamline the interface review process, writing clean, reusable, and scalable frontend code that improves maintainability.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Data Science &amp; AI Trainee</span>
+          <span class="entry-meta">Jun 24, 2025 &ndash; Jul 31, 2025</span>
+        </div>
+        <div class="entry-sub-row">
+          <span>Babu Banarasi Das University</span>
+          <span>In collaboration with Grastech</span>
+        </div>
+        <ul>
+          <li>Completed an intensive summer training program in Data Science &amp; Artificial Intelligence, conducted by BBD University in collaboration with Grastech.</li>
+          <li>Gained hands-on experience in data analysis, machine learning fundamentals, and AI concepts through guided projects using Python-based tools and real-world datasets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">PrepWise AI &ndash; AI Interview Platform</span>
+          <a class="entry-link" href="https://ai-interviewer-frontend-ynp3.onrender.com/" target="_blank">ai-interviewer-frontend-ynp3.onrender.com</a>
+        </div>
+        <div class="entry-sub-row">
+          <span>MERN Stack, Gemini API</span>
+          <span></span>
+        </div>
+        <ul>
+          <li>Built a full-stack AI-powered mock interview platform using MongoDB, Express.js, React.js, and Node.js.</li>
+          <li>Integrated the Google Gemini API to dynamically generate real-time, domain-specific interview questions, and designed the API integration layer for a smooth interview flow.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Smart AI Auto-Fill Chrome Extension &mdash; Frontend Developer</span>
+          <a class="entry-link" href="https://github.com/Supriyavis/Smart-AI-Autofill" target="_blank">github.com/Supriyavis/Smart-AI-Autofill</a>
+        </div>
+        <div class="entry-sub-row">
+          <span>Team Project</span>
+          <span></span>
+        </div>
+        <ul>
+          <li>Designed a responsive, user-friendly Chrome extension interface for automated form auto-fill, with a reusable UI component library for consistent design.</li>
+          <li>Coordinated with the backend team to integrate frontend components with auto-fill logic, delivering a seamless end-to-end user experience.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <ul class="skills-list">
+        <li><span class="skill-label">Languages:</span> Java, Python, JavaScript</li>
+        <li><span class="skill-label">Frontend:</span> HTML5, CSS3, React.js, Responsive Web Design</li>
+        <li><span class="skill-label">Backend &amp; Database:</span> Node.js, Express.js, REST APIs, SQL, MySQL, MongoDB</li>
+        <li><span class="skill-label">Core Concepts:</span> Data Structures &amp; Algorithms, OOP, Full-Stack Development (MERN)</li>
+        <li><span class="skill-label">Tools:</span> Git, GitHub, VS Code, MS Office (Excel, PowerPoint, Word)</li>
+      </ul>
+    </section>
+
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <section class="section">
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
+      <ul class="ach-list">
+        <li>
+          <span><strong>Gold Medal, Hon'ble Defence Minister of India</strong> &mdash; Best Student, B.Tech CSE</span>
+          <span class="ach-date">Nov 2026</span>
+        </li>
+        <li>
+          <span><strong>Student of the Year Award, SOE</strong> &mdash; Babu Banarasi Das University</span>
+          <span class="ach-date">2022 &ndash; 2026</span>
+        </li>
+        <li>
+          <span><strong>ISRO IIRS, Dehradun</strong> &mdash; AI/ML for HydroInformatics</span>
+          <span class="ach-date">Oct 2026</span>
+        </li>
+        <li>
+          <span><strong>LinkedIn Learning</strong> &mdash; Generative AI</span>
+          <span class="ach-date">Aug 2025</span>
+        </li>
+        <li>
+          <span><strong>Android Club</strong> &mdash; Coordinator; organized technical workshops and events</span>
+          <span class="ach-date">2025</span>
+        </li>
+        <li>
+          <span><strong>HackerRank</strong> &mdash; 5-Star Gold Badge in Java</span>
+          <span class="ach-date"></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Babu Banarasi Das University</span>
+          <span class="entry-meta">Lucknow, India</span>
+        </div>
+        <div class="entry-sub-row">
+          <span>Bachelor of Technology, Computer Science &amp; Engineering; GPA: 9.54 | Percentage: 91.59%</span>
+          <span>Jul 2022 &ndash; Jun 2026</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

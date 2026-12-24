@@ -10,15 +10,16 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="px-6 md:px-20 py-24">
+    <section id="about" className="min-h-[85vh] flex flex-col justify-center px-6 md:px-20 py-28">
 
       {/* TITLE */}
       <div className="text-center mb-16 max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold">
-          About <span className="bg-gradient-to-r from-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Me</span>
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+          About <span className="text-indigo-400">Me</span>
         </h2>
-        <p className="text-gray-400 mt-4 text-lg">
-          Full-stack developer building scalable and modern web applications with a focus on user experience.
+        <p className="text-slate-300 mt-4 text-lg max-w-2xl mx-auto leading-relaxed">
+          Full-stack MERN developer and B.Tech CSE Gold Medalist crafting scalable, user-centric web applications.
+          Passionate about clean architecture, AI integration, and building impactful digital products.
         </p>
       </div>
 
@@ -33,15 +34,15 @@ export default function About() {
         >
 
           {/* OUTER GLOW */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 via-indigo-500 to-cyan-500 blur-lg opacity-30"></div>
+          <div className="absolute inset-0 rounded-full bg-indigo-500/20 blur-xl"></div>
 
           {/* THINNER BORDER */}
-          <div className="relative p-[2px] rounded-full bg-gradient-to-r from-pink-500 via-indigo-500 to-cyan-500">
+          <div className="relative p-[2px] rounded-full bg-gradient-to-br from-indigo-400 via-sky-400 to-slate-600">
             <div className="bg-black rounded-full p-[2px]">
               <img
                 src="/profile.png"
                 alt="profile"
-                className="w-64 h-65 object-cover rounded-full"
+                className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-cover rounded-full"
               />
             </div>
           </div>
@@ -49,32 +50,23 @@ export default function About() {
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="max-w-xl text-center md:text-left">
-
-          <h3 className="text-2xl font-semibold mb-4">
-            MERN Stack Developer
-          </h3>
-
-          <p className="text-gray-400 mb-10 leading-relaxed">
-            B.Tech Computer Science student focused on building real-world web
-            applications using React, Node.js and MongoDB.
-          </p>
+        <div className="max-w-xl w-full text-center md:text-left">
 
           {/* CARDS */}
           <div className="space-y-4">
 
             {[
-              { icon: "💼", text: "Internship at Vislona", color: "from-indigo-500/10 to-purple-500/10", border: "border-indigo-500/20", hover: "hover:bg-indigo-500/10" },
-              { icon: "🚀", text: "10+ Projects Built", color: "from-pink-500/10 to-indigo-500/10", border: "border-pink-500/20", hover: "hover:bg-pink-500/10" },
-              { icon: "💻", text: "MERN Stack Developer", color: "from-emerald-500/10 to-teal-500/10", border: "border-emerald-500/20", hover: "hover:bg-emerald-500/10" },
-              { icon: "🏆", text: "Student of the Year (2022-2026)", color: "from-amber-500/10 to-orange-500/10", border: "border-amber-500/20", hover: "hover:bg-amber-500/10" }
+              { icon: "🥇", text: "Gold Medalist (Hon'ble Defence Minister Rajnath Singh) — B.Tech CSE", style: "bg-amber-500/10 border-amber-400/40 hover:bg-amber-500/20 hover:border-amber-300 hover:shadow-[0_0_20px_rgba(251,191,36,0.2)]" },
+              { icon: "🏆", text: "Student of the Year Award (2022–2026)", style: "bg-rose-500/10 border-rose-400/40 hover:bg-rose-500/20 hover:border-rose-300 hover:shadow-[0_0_20px_rgba(251,113,133,0.2)]" },
+              { icon: "💼", text: "Frontend Engineer Intern at Vislona", style: "bg-cyan-500/10 border-cyan-400/40 hover:bg-cyan-500/20 hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]" },
+              { icon: "🛰️", text: "ISRO IIRS, Dehradun — AI/ML for HydroInformatics", style: "bg-emerald-500/10 border-emerald-400/40 hover:bg-emerald-500/20 hover:border-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)]" }
             ].map((item, i) => (
               <div 
                 key={i}
-                className={`bg-gradient-to-r ${item.color} ${item.border} border backdrop-blur-sm rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${item.hover} group cursor-default`}
+                className={`${item.style} border backdrop-blur-sm rounded-xl p-4 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1 group cursor-default`}
               >
                 <div className="text-2xl group-hover:scale-110 transition-transform">{item.icon}</div>
-                <p className="font-semibold text-gray-200 group-hover:text-white transition-colors">{item.text}</p>
+                <p className="font-semibold text-slate-100 group-hover:text-white transition-colors text-sm md:text-base">{item.text}</p>
               </div>
             ))}
 

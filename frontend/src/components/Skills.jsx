@@ -1,176 +1,94 @@
+import { useState } from "react";
 import {
   FaReact, FaHtml5, FaCss3Alt, FaNodeJs, FaGitAlt, FaJava, FaPython, FaBrain, FaMicrochip
 } from "react-icons/fa";
-
 import {
-  SiJavascript, SiExpress, SiMongodb, SiPostman,
+  SiJavascript, SiExpress, SiPostman,
   SiGithub, SiTensorflow, SiPandas, SiC
 } from "react-icons/si";
-
 import { VscVscode } from "react-icons/vsc";
 
+const allSkills = [
+  { name: "React", category: "Frontend", icon: <FaReact className="text-cyan-400" />, style: "border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20" },
+  { name: "JavaScript", category: "Frontend", icon: <SiJavascript className="text-yellow-400" />, style: "border-yellow-400/40 bg-yellow-500/10 hover:bg-yellow-500/20" },
+  { name: "HTML5", category: "Frontend", icon: <FaHtml5 className="text-orange-500" />, style: "border-orange-400/40 bg-orange-500/10 hover:bg-orange-500/20" },
+  { name: "CSS3", category: "Frontend", icon: <FaCss3Alt className="text-sky-400" />, style: "border-sky-400/40 bg-sky-500/10 hover:bg-sky-500/20" },
+
+  { name: "Node.js", category: "Backend", icon: <FaNodeJs className="text-emerald-400" />, style: "border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20" },
+  { name: "Express.js", category: "Backend", icon: <SiExpress className="text-slate-200" />, style: "border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20" },
+  { name: "REST API", category: "Backend", icon: <FaNodeJs className="text-teal-300" />, style: "border-teal-400/40 bg-teal-500/10 hover:bg-teal-500/20" },
+  { name: "API Integration", category: "Backend", icon: <FaNodeJs className="text-lime-300" />, style: "border-lime-400/40 bg-lime-500/10 hover:bg-lime-500/20" },
+
+  { name: "SQL", category: "Database", icon: <span>🗄️</span>, style: "border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20" },
+  { name: "MongoDB", category: "Database", icon: <span className="text-emerald-400">🍃</span>, style: "border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20" },
+
+  { name: "Python", category: "Languages", icon: <FaPython className="text-amber-300" />, style: "border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20" },
+  { name: "Java", category: "Languages", icon: <FaJava className="text-rose-400" />, style: "border-rose-400/40 bg-rose-500/10 hover:bg-rose-500/20" },
+  { name: "C", category: "Languages", icon: <SiC className="text-violet-300" />, style: "border-violet-400/40 bg-violet-500/10 hover:bg-violet-500/20" },
+
+  { name: "Data Science", category: "AI & ML", icon: <FaBrain className="text-fuchsia-400" />, style: "border-fuchsia-400/40 bg-fuchsia-500/10 hover:bg-fuchsia-500/20" },
+  { name: "Machine Learning", category: "AI & ML", icon: <FaMicrochip className="text-pink-400" />, style: "border-pink-400/40 bg-pink-500/10 hover:bg-pink-500/20" },
+  { name: "TensorFlow", category: "AI & ML", icon: <SiTensorflow className="text-orange-400" />, style: "border-orange-400/40 bg-orange-500/10 hover:bg-orange-500/20" },
+  { name: "Pandas", category: "AI & ML", icon: <SiPandas className="text-violet-300" />, style: "border-violet-400/40 bg-violet-500/10 hover:bg-violet-500/20" },
+
+  { name: "Git", category: "Tools", icon: <FaGitAlt className="text-orange-500" />, style: "border-orange-400/40 bg-orange-500/10 hover:bg-orange-500/20" },
+  { name: "GitHub", category: "Tools", icon: <SiGithub className="text-white" />, style: "border-slate-400/40 bg-slate-500/15 hover:bg-slate-500/25" },
+  { name: "Postman", category: "Tools", icon: <SiPostman className="text-orange-400" />, style: "border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20" },
+  { name: "VS Code", category: "Tools", icon: <VscVscode className="text-sky-400" />, style: "border-sky-400/40 bg-sky-500/10 hover:bg-sky-500/20" },
+];
+
+const categories = ["All", "Frontend", "Backend", "Database", "Languages", "AI & ML", "Tools"];
+
 export default function Skills() {
+  const [active, setActive] = useState("All");
+
+  const visibleSkills =
+    active === "All" ? allSkills : allSkills.filter((s) => s.category === active);
+
   return (
-    <section id="skills" className="px-6 md:px-20 py-20">
+    <section id="skills" className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-28">
+      <div className="max-w-5xl mx-auto w-full">
+        {/* HEADING */}
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-5 tracking-tight text-white">
+          My <span className="text-violet-400">Skills</span>
+        </h2>
 
-      {/* HEADING */}
-      <h2 className="text-4xl md:text-5xl font-bold text-center mb-6">
-        My <span className="bg-gradient-to-r from-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Skills</span>
-      </h2>
+        <p className="text-center text-slate-300 text-lg mb-12 max-w-2xl mx-auto">
+          Filter by domain to explore the technologies and tools I build with.
+        </p>
 
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
-        Technologies and tools I use to bring ideas to life with precision and modern best practices.
-      </p>
-
-      {/* GRID */}
-      <div className="grid md:grid-cols-2 gap-8">
-
-        {/* FRONTEND */}
-        <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-          <div className="bg-black/40 backdrop-blur-md p-6 rounded-xl h-full transition group-hover:-translate-y-1">
-
-            <h3 className="mb-6 font-semibold text-lg">Frontend</h3>
-
-            <div className="grid grid-cols-2 gap-4">
-
-              {[
-                { name: "React", icon: <FaReact className="text-cyan-400" /> },
-                { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
-                { name: "HTML5", icon: <FaHtml5 className="text-orange-500" /> },
-                { name: "CSS3", icon: <FaCss3Alt className="text-blue-400" /> },
-              ].map((item, i) => (
-                <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-fuchsia-500/20 hover:border-fuchsia-500/50 transition-all duration-300 group/skill">
-                  <span className="group-hover/skill:drop-shadow-[0_0_8px_rgba(232,121,249,0.8)] transition-all">
-                    {item.icon}
-                  </span>
-                  <span className="text-gray-300 group-hover/skill:text-white transition-colors">{item.name}</span>
-                </div>
-              ))}
-
-            </div>
-          </div>
+        {/* INTERACTIVE CATEGORY TABS */}
+        <div className="flex flex-wrap justify-center gap-3 mb-14">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActive(cat)}
+              className={`px-5 py-2.5 rounded-full text-sm md:text-base font-semibold transition-all duration-200 border ${
+                active === cat
+                  ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white border-transparent shadow-[0_0_20px_rgba(167,139,250,0.4)] scale-105"
+                  : "bg-slate-900/80 text-slate-300 border-slate-700 hover:border-violet-400/50 hover:text-white"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
-        {/* BACKEND */}
-        <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-          <div className="bg-black/40 backdrop-blur-md p-6 rounded-xl h-full transition group-hover:-translate-y-1">
-
-            <h3 className="mb-6 font-semibold text-lg">Backend</h3>
-
-            <div className="grid grid-cols-2 gap-4">
-
-              {[
-                { name: "Node.js", icon: <FaNodeJs className="text-green-500" /> },
-                { name: "Express.js", icon: <SiExpress className="text-gray-400" /> },
-                { name: "REST API", icon: <FaNodeJs className="text-blue-400" /> },
-                { name: "API Integration", icon: <FaNodeJs className="text-indigo-400" /> },
-              ].map((item, i) => (
-                <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-indigo-500/20 hover:border-indigo-500/50 transition-all duration-300 group/skill">
-                  <span className="group-hover/skill:drop-shadow-[0_0_8px_rgba(129,140,248,0.8)] transition-all">
-                    {item.icon}
-                  </span>
-                  <span className="text-gray-300 group-hover/skill:text-white transition-colors">{item.name}</span>
-                </div>
-              ))}
-
+        {/* FLOATING SKILL PILL CLOUD (NO REPETITIVE BOXES) */}
+        <div className="flex flex-wrap justify-center gap-5 md:gap-6">
+          {visibleSkills.map((item) => (
+            <div
+              key={item.name}
+              className={`px-6 py-4 rounded-2xl border backdrop-blur-sm flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:scale-105 cursor-default ${item.style}`}
+            >
+              <span className="text-2xl md:text-3xl">{item.icon}</span>
+              <div>
+                <div className="text-white font-bold text-base md:text-lg leading-tight">{item.name}</div>
+                <div className="text-xs text-slate-400">{item.category}</div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
-
-        {/* DATABASE */}
-        <div className="group rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 p-[1.5px] transition">
-
-  <div className="bg-black/40 backdrop-blur-md rounded-xl p-6 h-full transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
-
-    <h3 className="mb-6 font-semibold text-lg">Database</h3>
-
-    {/* FIXED GRID */}
-    <div className="grid grid-cols-2 gap-4">
-
-      <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-all duration-300 group/skill">
-        <span className="text-gray-300 group-hover/skill:drop-shadow-[0_0_8px_rgba(16,185,129,0.8)] transition-all">🗄️</span>
-        <span className="text-gray-300 group-hover/skill:text-white transition-colors">SQL</span>
-      </div>
-
-      <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-300 group/skill">
-        <span className="text-green-400 group-hover/skill:drop-shadow-[0_0_8px_rgba(34,197,94,0.8)] transition-all">🍃</span>
-        <span className="text-gray-300 group-hover/skill:text-white transition-colors">MongoDB</span>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-        {/* TOOLS */}
-        <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-          <div className="bg-black/40 backdrop-blur-md p-6 rounded-xl h-full transition group-hover:-translate-y-1">
-
-            <h3 className="mb-6 font-semibold text-lg">Tools</h3>
-
-            <div className="grid grid-cols-2 gap-4">
-
-              {[
-                { name: "Git", icon: <FaGitAlt className="text-orange-500" /> },
-                { name: "GitHub", icon: <SiGithub className="text-white" /> },
-                { name: "Postman", icon: <SiPostman className="text-orange-400" /> },
-                { name: "VS Code", icon: <VscVscode className="text-blue-400" /> },
-              ].map((item, i) => (
-                <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 group/skill">
-                  <span className="group-hover/skill:drop-shadow-[0_0_8px_rgba(245,158,11,0.8)] transition-all">
-                    {item.icon}
-                  </span>
-                  <span className="text-gray-300 group-hover/skill:text-white transition-colors">{item.name}</span>
-                </div>
-              ))}
-
-            </div>
-          </div>
-        </div>
-
-        {/* LANGUAGES */}
-        <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-          <div className="bg-black/40 backdrop-blur-md p-6 rounded-xl h-full transition group-hover:-translate-y-1">
-            <h3 className="mb-6 font-semibold text-lg">Languages</h3>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { name: "Python", icon: <FaPython className="text-blue-400" /> },
-                { name: "Java", icon: <FaJava className="text-red-500" /> },
-                { name: "C", icon: <SiC className="text-blue-600" /> },
-              ].map((item, i) => (
-                <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all duration-300 group/skill">
-                  <span className="group-hover/skill:drop-shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-all">
-                    {item.icon}
-                  </span>
-                  <span className="text-gray-300 group-hover/skill:text-white transition-colors">{item.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* AI & DATA SCIENCE */}
-        <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-          <div className="bg-black/40 backdrop-blur-md p-6 rounded-xl h-full transition group-hover:-translate-y-1">
-            <h3 className="mb-6 font-semibold text-lg">AI & Data Science</h3>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { name: "Data Science", icon: <FaBrain className="text-pink-400" /> },
-                { name: "Machine Learning", icon: <FaMicrochip className="text-purple-400" /> },
-                { name: "TensorFlow", icon: <SiTensorflow className="text-orange-500" /> },
-                { name: "Pandas", icon: <SiPandas className="text-indigo-400" /> },
-              ].map((item, i) => (
-                <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-lg flex items-center gap-2 hover:scale-105 hover:bg-purple-500/20 hover:border-purple-500/50 transition-all duration-300 group/skill">
-                  <span className="group-hover/skill:drop-shadow-[0_0_8px_rgba(168,85,247,0.8)] transition-all">
-                    {item.icon}
-                  </span>
-                  <span className="text-gray-300 group-hover/skill:text-white transition-colors">{item.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );

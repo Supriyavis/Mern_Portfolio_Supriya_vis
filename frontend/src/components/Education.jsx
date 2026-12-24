@@ -1,86 +1,94 @@
-
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { HiAcademicCap } from "react-icons/hi";
 
+const educationList = [
+  {
+    school: "Babu Banarasi Das University",
+    degree: "B.Tech in Computer Science & Engineering",
+    score: "GPA: 9.54 | 91.59%",
+    period: "Jul 2022 — Jun 2026",
+    location: "Lucknow, India",
+    badges: [
+      { text: "Gold Medalist (Hon'ble Defence Minister Rajnath Singh)", cls: "bg-amber-500/15 text-amber-200 border-amber-400/40" },
+      { text: "Student of the Year", cls: "bg-rose-500/15 text-rose-200 border-rose-400/40" },
+    ],
+    accent: "border-l-amber-400",
+    scoreColor: "text-amber-300",
+  },
+  {
+    school: "S.S. DJ School",
+    degree: "Class XII (Senior Secondary)",
+    score: "Percentage: 84%",
+    period: "2021 — 2022",
+    location: "India",
+    badges: [],
+    accent: "border-l-emerald-400",
+    scoreColor: "text-emerald-300",
+  },
+  {
+    school: "Sarvodya Inter College",
+    degree: "Class X (UP Board)",
+    score: "Percentage: 84%",
+    period: "2020",
+    location: "India",
+    badges: [],
+    accent: "border-l-rose-400",
+    scoreColor: "text-rose-300",
+  },
+];
+
 export default function Education() {
   return (
-    <section id="education" className="px-6 md:px-20 py-20">
+    <section id="education" className="min-h-screen flex flex-col justify-center px-6 md:px-20 py-28">
+      <div className="max-w-6xl mx-auto w-full">
+        {/* HEADING */}
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-5 tracking-tight text-white">
+          My <span className="text-emerald-400">Education</span>
+        </h2>
 
-      {/* HEADING */}
-      <h2 className="text-4xl md:text-5xl font-bold text-center mb-6">
-        My <span className="bg-gradient-to-r from-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Education</span>
-      </h2>
+        <p className="text-center text-slate-300 text-lg mb-16 max-w-2xl mx-auto">
+          Academic milestones and qualifications.
+        </p>
 
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
-        Academic background and progress timeline throughout my engineering journey.
-      </p>
+        {/* TALLER EDITORIAL ROWS */}
+        <div className="divide-y divide-slate-800/90 border-y border-slate-800/90">
+          {educationList.map((edu, idx) => (
+            <div
+              key={idx}
+              className={`group py-12 md:py-14 pl-7 border-l-4 ${edu.accent} flex flex-col md:flex-row md:items-center justify-between gap-8 hover:bg-slate-900/50 transition-colors duration-200 pr-6`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center gap-3.5">
+                  <HiAcademicCap className={`text-3xl ${edu.scoreColor}`} />
+                  <h3 className="text-2xl md:text-3xl font-bold text-white">{edu.school}</h3>
+                </div>
+                <p className="text-slate-200 font-medium text-lg md:text-xl">
+                  {edu.degree} &mdash; <span className={`font-bold ${edu.scoreColor}`}>{edu.score}</span>
+                </p>
 
-      {/* CENTER CONTAINER */}
-      <div className="max-w-4xl mx-auto space-y-6">
+                {edu.badges.length > 0 && (
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {edu.badges.map((b, i) => (
+                      <span key={i} className={`px-3.5 py-1.5 rounded-md text-xs md:text-sm font-semibold border ${b.cls}`}>
+                        {b.text}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-        {/* BTECH */}
-        <div className="group p-[1.5px] rounded-2xl bg-gradient-to-r from-fuchsia-600/20 to-indigo-600/20 hover:from-fuchsia-500 hover:to-indigo-500 transition-all duration-500">
-          <div className="bg-slate-900/40 backdrop-blur-xl p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start gap-6 transition-all duration-500 group-hover:bg-slate-900/60 group-hover:shadow-[0_0_30px_rgba(192,38,211,0.2)]">
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-fuchsia-400 transition-colors">Babu Banarasi Das University</h3>
-              <p className="text-indigo-300 font-medium text-lg">B.Tech in CSE — <span className="text-white">CGPA: 9.17</span></p>
-              <div className="flex items-center gap-2 text-gray-400 group-hover:text-gray-300 transition-colors">
-                <FaMapMarkerAlt className="text-fuchsia-500" />
-                <span>Lucknow, India</span>
+              <div className="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
+                <span className="text-sm md:text-base font-semibold text-slate-100 bg-slate-800/90 border border-slate-700 px-5 py-2 rounded-full">
+                  {edu.period}
+                </span>
+                <div className="flex items-center gap-2 text-slate-300 text-sm md:text-base">
+                  <FaMapMarkerAlt className={edu.scoreColor} />
+                  <span>{edu.location}</span>
+                </div>
               </div>
             </div>
-            <div className="md:text-right flex flex-col md:items-end gap-3 w-full md:w-auto">
-              <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">09 2022 — 05 2026</span>
-              <div className="flex items-center gap-2 text-gray-400 italic text-sm">
-                <HiAcademicCap className="text-indigo-400 text-lg" />
-                <span>Academic Milestone</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-
-        {/* 12TH */}
-        <div className="group p-[1.5px] rounded-2xl bg-gradient-to-r from-fuchsia-600/20 to-indigo-600/20 hover:from-fuchsia-500 hover:to-indigo-500 transition-all duration-500">
-          <div className="bg-slate-900/40 backdrop-blur-xl p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start gap-6 transition-all duration-500 group-hover:bg-slate-900/60 group-hover:shadow-[0_0_30px_rgba(192,38,211,0.2)]">
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-fuchsia-400 transition-colors">S.S. DJ School</h3>
-              <p className="text-indigo-300 font-medium text-lg">Class XII — <span className="text-white">Percentage: 84%</span></p>
-              <div className="flex items-center gap-2 text-gray-400 group-hover:text-gray-300 transition-colors">
-                <FaMapMarkerAlt className="text-fuchsia-500" />
-                <span>India</span>
-              </div>
-            </div>
-            <div className="md:text-right flex flex-col md:items-end gap-3 w-full md:w-auto">
-              <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">2021 — 2022</span>
-              <div className="flex items-center gap-2 text-gray-400 italic text-sm">
-                <HiAcademicCap className="text-indigo-400 text-lg" />
-                <span>Academic Milestone</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 10TH */}
-        <div className="group p-[1.5px] rounded-2xl bg-gradient-to-r from-fuchsia-600/20 to-indigo-600/20 hover:from-fuchsia-500 hover:to-indigo-500 transition-all duration-500">
-          <div className="bg-slate-900/40 backdrop-blur-xl p-8 rounded-2xl flex flex-col md:flex-row justify-between items-start gap-6 transition-all duration-500 group-hover:bg-slate-900/60 group-hover:shadow-[0_0_30px_rgba(192,38,211,0.2)]">
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-fuchsia-400 transition-colors">Sarvodya Inter College</h3>
-              <p className="text-indigo-300 font-medium text-lg">Class X (UP Board) — <span className="text-white">Percentage: 84%</span></p>
-              <div className="flex items-center gap-2 text-gray-400 group-hover:text-gray-300 transition-colors">
-                <FaMapMarkerAlt className="text-fuchsia-500" />
-                <span>India</span>
-              </div>
-            </div>
-            <div className="md:text-right flex flex-col md:items-end gap-3 w-full md:w-auto">
-              <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">2020</span>
-              <div className="flex items-center gap-2 text-gray-400 italic text-sm">
-                <HiAcademicCap className="text-indigo-400 text-lg" />
-                <span>Academic Milestone</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );

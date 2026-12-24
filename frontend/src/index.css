@@ -6,6 +6,10 @@ html {
   scroll-padding-top: 80px;
 }
 
+.font-cursive {
+  font-family: "Dancing Script", cursive;
+}
+
 .nav-link {
   position: relative;
   color: #cbd5e1;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { HiMenu, HiX, HiHome, HiUser, HiAcademicCap, HiCode, HiBriefcase, HiMail } from "react-icons/hi";
+import { HiMenu, HiX, HiHome, HiUser, HiAcademicCap, HiCode, HiBriefcase, HiMail, HiBadgeCheck } from "react-icons/hi";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,58 +14,61 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#", icon: <HiHome /> },
-    { name: "About", href: "#about", icon: <HiUser /> },
-    { name: "Education", href: "#education", icon: <HiAcademicCap /> },
-    { name: "Skills", href: "#skills", icon: <HiCode /> },
-    { name: "Projects", href: "#projects", icon: <HiBriefcase /> },
+    { name: "Home", href: "#", icon: <HiHome className="text-sky-400" />, hover: "hover:bg-sky-500/20 hover:border-sky-400/50 hover:shadow-[0_0_18px_rgba(56,189,248,0.3)]" },
+    { name: "About", href: "#about", icon: <HiUser className="text-emerald-400" />, hover: "hover:bg-emerald-500/20 hover:border-emerald-400/50 hover:shadow-[0_0_18px_rgba(52,211,153,0.3)]" },
+    { name: "Experience", href: "#experience", icon: <HiBriefcase className="text-cyan-400" />, hover: "hover:bg-cyan-500/20 hover:border-cyan-400/50 hover:shadow-[0_0_18px_rgba(34,211,238,0.3)]" },
+    { name: "Education", href: "#education", icon: <HiAcademicCap className="text-amber-400" />, hover: "hover:bg-amber-500/20 hover:border-amber-400/50 hover:shadow-[0_0_18px_rgba(251,191,36,0.3)]" },
+    { name: "Achievements", href: "#achievements", icon: <HiBadgeCheck className="text-rose-400" />, hover: "hover:bg-rose-500/20 hover:border-rose-400/50 hover:shadow-[0_0_18px_rgba(251,113,133,0.3)]" },
+    { name: "Skills", href: "#skills", icon: <HiCode className="text-violet-400" />, hover: "hover:bg-violet-500/20 hover:border-violet-400/50 hover:shadow-[0_0_18px_rgba(167,139,250,0.3)]" },
+    { name: "Projects", href: "#projects", icon: <HiBriefcase className="text-teal-400" />, hover: "hover:bg-teal-500/20 hover:border-teal-400/50 hover:shadow-[0_0_18px_rgba(45,212,191,0.3)]" },
   ];
 
   return (
     <nav className={`fixed w-full z-[100] transition-all duration-300 ${
-      scrolled 
-      ? "bg-slate-900/90 backdrop-blur-md py-3 shadow-2xl border-b border-white/10" 
+      scrolled
+      ? "bg-[#0B1120]/95 backdrop-blur-md py-3.5 shadow-2xl border-b border-slate-800"
       : "bg-transparent py-5"
     }`}>
-      <div className="w-full px-6 md:px-12 flex justify-between items-center">
-        
-        {/* LOGO */}
-        <a href="#" className="relative group">
+      <div className="w-full px-6 md:px-14 flex justify-between items-center">
 
-          <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-fuchsia-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent transition-all duration-300 group-hover:drop-shadow-[0_0_10px_rgba(192,38,211,0.5)]">
+        {/* LOGO */}
+        <a href="#" className="relative group flex items-center gap-2.5">
+          <span className="w-9 h-9 rounded-lg bg-indigo-600/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 font-bold text-lg group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+            S
+          </span>
+          <h1 className="font-cursive text-3xl md:text-4xl font-bold bg-gradient-to-r from-white via-indigo-200 to-sky-300 bg-clip-text text-transparent transition-all duration-300 group-hover:brightness-125">
             Supriya
           </h1>
-          <span className="absolute -bottom-1 left-0 w-0 h-1 bg-gradient-to-r from-fuchsia-500 to-indigo-500 transition-all duration-300 group-hover:w-full"></span>
+          <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 transition-all duration-300 group-hover:w-full"></span>
         </a>
 
         {/* DESKTOP NAV */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-3 lg:gap-4">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a 
-                href={link.href} 
-                className="nav-link flex items-center gap-2 text-sm font-medium hover:text-fuchsia-400"
+              <a
+                href={link.href}
+                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xl font-bold text-slate-100 hover:text-white border border-transparent transition-all duration-200 hover:-translate-y-0.5 ${link.hover}`}
               >
-                <span className="text-lg">{link.icon}</span>
+                <span className="text-2xl">{link.icon}</span>
                 {link.name}
               </a>
             </li>
           ))}
-          <li>
-            <a 
-              href="#contact" 
-              className="group relative flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-fuchsia-600 to-indigo-600 rounded-full text-white font-bold text-sm transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-[0_0_20px_rgba(192,38,211,0.5)] overflow-hidden"
+          <li className="ml-2">
+            <a
+              href="#contact"
+              className="flex items-center gap-2 px-7 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-xl transition-all duration-200 shadow-lg shadow-indigo-600/25 hover:scale-105 active:scale-95"
             >
-              <HiMail className="text-lg group-hover:animate-bounce" />
+              <HiMail className="text-2xl" />
               Contact
-              <span className="absolute top-0 left-0 w-full h-full bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-700 skew-x-12"></span>
             </a>
           </li>
         </ul>
 
         {/* MOBILE TOGGLE */}
-        <button 
-          className="md:hidden text-3xl text-gray-300 focus:outline-none transition-colors hover:text-fuchsia-500"
+        <button
+          className="md:hidden text-3xl text-slate-200 focus:outline-none transition-colors hover:text-indigo-400"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <HiX /> : <HiMenu />}
@@ -73,26 +76,26 @@ export default function Navbar() {
       </div>
 
       {/* MOBILE MENU */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-xl border-b border-white/5 transition-all duration-300 overflow-hidden ${
-        isOpen ? "max-h-[500px] opacity-100 py-6" : "max-h-0 opacity-0 py-0"
+      <div className={`md:hidden absolute top-full left-0 w-full bg-[#0B1120]/95 backdrop-blur-xl border-b border-slate-800 transition-all duration-300 overflow-hidden ${
+        isOpen ? "max-h-[540px] opacity-100 py-6" : "max-h-0 opacity-0 py-0"
       }`}>
-        <ul className="flex flex-col gap-4 px-8">
+        <ul className="flex flex-col gap-3 px-8">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a 
-                href={link.href} 
-                className="flex items-center gap-4 text-gray-300 hover:text-fuchsia-400 py-2 border-b border-white/5 text-lg font-medium"
+              <a
+                href={link.href}
+                className="flex items-center gap-4 text-slate-200 hover:text-white hover:bg-indigo-500/15 px-3 py-2.5 rounded-lg border-b border-slate-800/80 text-lg font-semibold transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <span className="p-2 bg-white/5 rounded-lg text-xl">{link.icon}</span>
+                <span className="p-2 bg-slate-800 rounded-lg text-xl text-indigo-400">{link.icon}</span>
                 {link.name}
               </a>
             </li>
           ))}
-          <li className="pt-4">
-            <a 
-              href="#contact" 
-              className="flex items-center justify-center gap-3 w-full py-4 bg-gradient-to-r from-fuchsia-600 to-indigo-600 rounded-2xl text-white font-bold text-lg"
+          <li className="pt-3">
+            <a
+              href="#contact"
+              className="flex items-center justify-center gap-3 w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-lg"
               onClick={() => setIsOpen(false)}
             >
               <HiMail className="text-2xl" />

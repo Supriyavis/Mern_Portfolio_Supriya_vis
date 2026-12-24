@@ -9,6 +9,8 @@ export default function Contact() {
     email: "",
     message: ""
   });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState({ type: "", text: "" });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -16,9 +18,18 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus({ type: "", text: "" });
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({ type: "error", text: "Please fill in all fields before sending." });
+      return;
+    }
+
+    setSending(true);
+    const apiBase = import.meta.env.VITE_API_URL || "";
 
     try {
-      const res = await fetch("http://localhost:5000/contact", {
+      const res = await fetch(`${apiBase}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -28,77 +39,105 @@ export default function Contact() {
 
       const data = await res.json();
 
-      if (data.success) {
-        alert("Message sent successfully!");
+      if (res.ok && data.success) {
+        setStatus({ type: "success", text: "Message sent successfully! Thank you for reaching out." });
         setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus({ type: "error", text: data.message || "Error sending message." });
       }
 
     } catch (error) {
       console.error(error);
-      alert("Error sending message");
+      setStatus({
+        type: "error",
+        text: "Cannot reach backend server. Make sure the backend is running on port 5000."
+      });
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <section id="contact" className="px-6 md:px-20 py-20">
+    <section id="contact" className="min-h-[85vh] flex flex-col justify-center px-6 md:px-20 py-28">
 
-      <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center">
-        Contact <span className="bg-gradient-to-r from-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">Me</span>
+      <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center tracking-tight text-white">
+        Contact <span className="text-indigo-400">Me</span>
       </h2>
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
+      <p className="text-center text-slate-400 text-lg mb-16 max-w-2xl mx-auto">
         Have a project in mind or want to collaborate? Let's talk and build something amazing together.
       </p>
       {/* ✅ IMPORTANT FIX */}
       <div className="grid md:grid-cols-2 gap-10 items-stretch">
 
         {/* LEFT FORM */}
-        <div className="group p-[1.5px] rounded-2xl bg-gradient-to-r from-fuchsia-600/20 to-violet-600/20 hover:from-fuchsia-500 hover:to-violet-500 transition">
+        <div className="rounded-2xl border border-indigo-400/40 bg-gradient-to-br from-indigo-500/15 via-slate-900/95 to-fuchsia-500/10 hover:border-indigo-300/60 shadow-[0_12px_35px_rgba(99,102,241,0.12)] transition-all duration-300">
           
           {/* ✅ h-full added */}
-          <form onSubmit={handleSubmit} className="bg-slate-900/60 backdrop-blur-xl p-8 rounded-2xl h-full flex flex-col justify-between transition duration-300 group-hover:bg-slate-900/80 group-hover:shadow-xl">
+          <form onSubmit={handleSubmit} className="p-8 rounded-2xl h-full flex flex-col justify-between">
             
             <div className="space-y-6">
-              <div className="relative group/input transition-all duration-500 focus-within:-translate-y-2">
-                <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within/input:text-fuchsia-400 transition-colors" />
+              <div>
+                <h3 className="text-2xl font-bold text-white">Send a Message</h3>
+                <p className="text-slate-300 text-sm mt-1">I&apos;ll get back to you as soon as possible.</p>
+              </div>
+
+              <div className="relative group/input transition-all duration-300 focus-within:-translate-y-1">
+                <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400/80 group-focus-within/input:text-cyan-300 transition-colors" />
                 <input
                   type="text"
                   name="name"
+                  required
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Your name"
-                  className="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500/50 focus:bg-white/15 transition-all placeholder:text-gray-500 text-white shadow-lg focus:shadow-fuchsia-500/20"
+                  className="w-full pl-12 pr-4 py-4 bg-slate-800/70 border border-cyan-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-300 focus:bg-slate-800 transition-all placeholder:text-slate-400 text-white"
                 />
               </div>
 
-              <div className="relative group/input transition-all duration-500 focus-within:-translate-y-2">
-                <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within/input:text-fuchsia-400 transition-colors" />
+              <div className="relative group/input transition-all duration-300 focus-within:-translate-y-1">
+                <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400/80 group-focus-within/input:text-emerald-300 transition-colors" />
                 <input
                   type="email"
                   name="email"
+                  required
                   value={form.email}
                   onChange={handleChange}
                   placeholder="your@email.com"
-                  className="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-fuchsia-500/50 focus:bg-white/15 transition-all placeholder:text-gray-500 text-white shadow-lg focus:shadow-fuchsia-500/20"
+                  className="w-full pl-12 pr-4 py-4 bg-slate-800/70 border border-emerald-400/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400/50 focus:border-emerald-300 focus:bg-slate-800 transition-all placeholder:text-slate-400 text-white"
                 />
               </div>
 
-              <div className="relative group/input transition-all duration-500 focus-within:-translate-y-2">
-                <FaCommentAlt className="absolute left-4 top-4 text-gray-400 group-focus-within/input:text-fuchsia-400 transition-colors" />
+              <div className="relative group/input transition-all duration-300 focus-within:-translate-y-1">
+                <FaCommentAlt className="absolute left-4 top-4 text-amber-400/80 group-focus-within/input:text-amber-300 transition-colors" />
                 <textarea
                   name="message"
+                  required
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Your message here..."
-                  className="w-full pl-12 pr-4 py-4 bg-white/10 border border-white/20 rounded-xl h-40 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/50 focus:bg-white/15 transition-all placeholder:text-gray-500 text-white shadow-lg focus:shadow-fuchsia-500/20 resize-none"
+                  className="w-full pl-12 pr-4 py-4 bg-slate-800/70 border border-amber-400/30 rounded-xl h-40 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-300 focus:bg-slate-800 transition-all placeholder:text-slate-400 text-white resize-none"
                 ></textarea>
               </div>
             </div>
 
+            {status.text && (
+              <div
+                className={`mt-4 px-4 py-3 rounded-xl text-sm font-medium border ${
+                  status.type === "success"
+                    ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/40"
+                    : "bg-rose-500/15 text-rose-200 border-rose-400/40"
+                }`}
+              >
+                {status.text}
+              </div>
+            )}
+
             <button 
               type="submit" 
-              className="w-full py-3 bg-white/5 border border-white/20 rounded-xl font-bold transition-all duration-300 hover:bg-white/10 hover:border-white/40 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] active:scale-95 mt-6"
+              disabled={sending}
+              className="w-full py-3.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 hover:from-indigo-400 hover:via-violet-400 hover:to-fuchsia-400 rounded-xl font-bold text-base text-white transition-all duration-300 shadow-[0_8px_25px_rgba(99,102,241,0.35)] hover:shadow-[0_10px_30px_rgba(217,70,239,0.45)] hover:scale-[1.01] active:scale-95 mt-6 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Send Message
+              {sending ? "Sending..." : "Send Message"}
             </button>
 
           </form>
@@ -109,33 +148,26 @@ export default function Contact() {
         <div className="space-y-6">
 
           {/* EMAIL */}
-          <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-            <div className="bg-black/40 backdrop-blur-md p-5 rounded-xl h-full transition duration-300 group-hover:-translate-y-1">
-              <h3 className="text-lg font-semibold">Email</h3>
-              <p className="text-gray-400">supriyavishwakarma974@email.com</p>
-            </div>
+          <div className="rounded-xl border border-cyan-400/40 bg-gradient-to-r from-cyan-500/15 to-slate-900/90 hover:border-cyan-300 hover:-translate-y-1 transition-all duration-300 p-5">
+            <h3 className="text-base font-semibold text-cyan-300">Email</h3>
+            <p className="text-slate-200 text-sm mt-1">supriyavishwakarma974@email.com</p>
           </div>
 
           {/* LOCATION */}
-          <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-            <div className="bg-black/40 backdrop-blur-md p-5 rounded-xl h-full transition duration-300 group-hover:-translate-y-1">
-              <h3 className="text-lg font-semibold">Location</h3>
-              <p className="text-gray-400">India</p>
-            </div>
+          <div className="rounded-xl border border-emerald-400/40 bg-gradient-to-r from-emerald-500/15 to-slate-900/90 hover:border-emerald-300 hover:-translate-y-1 transition-all duration-300 p-5">
+            <h3 className="text-base font-semibold text-emerald-300">Location</h3>
+            <p className="text-slate-200 text-sm mt-1">India</p>
           </div>
 
           {/* PHONE */}
-          <div className="group p-[1.5px] rounded-xl bg-gradient-to-r from-fuchsia-600/40 to-violet-600/40 hover:from-fuchsia-500 hover:to-violet-500 transition">
-            <div className="bg-black/40 backdrop-blur-md p-5 rounded-xl h-full transition duration-300 group-hover:-translate-y-1">
-              <h3 className="text-lg font-semibold">Phone</h3>
-              <p className="text-gray-400">+919026559766</p>
-            </div>
+          <div className="rounded-xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 to-slate-900/90 hover:border-amber-300 hover:-translate-y-1 transition-all duration-300 p-5">
+            <h3 className="text-base font-semibold text-amber-300">Phone</h3>
+            <p className="text-slate-200 text-sm mt-1">+919026559766</p>
           </div>
 
           {/* FOLLOW ME */}
-          <div className="group p-[1.5px] rounded-2xl bg-gradient-to-r from-fuchsia-600/20 to-indigo-600/20 hover:from-fuchsia-500 hover:to-indigo-500 transition">
-            <div className="bg-slate-900/40 backdrop-blur-xl p-6 rounded-2xl h-full transition duration-300 group-hover:bg-slate-900/60">
-              <h3 className="text-xl font-bold mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Follow Me</h3>
+          <div className="rounded-xl border border-rose-400/40 bg-gradient-to-r from-rose-500/15 to-slate-900/90 p-6">
+            <h3 className="text-lg font-bold mb-4 text-rose-300">Follow Me</h3>
 
               <div className="grid grid-cols-1 gap-4">
                 {[
@@ -156,7 +188,6 @@ export default function Contact() {
                   </a>
                 ))}
               </div>
-            </div>
           </div>
 
         </div>
