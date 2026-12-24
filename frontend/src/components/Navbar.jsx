@@ -43,24 +43,24 @@ export default function Navbar() {
         </a>
 
         {/* DESKTOP NAV */}
-        <ul className="hidden md:flex items-center gap-3 lg:gap-4">
+        <ul className="hidden lg:flex items-center gap-1.5 xl:gap-3">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a
                 href={link.href}
-                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xl font-bold text-slate-100 hover:text-white border border-transparent transition-all duration-200 hover:-translate-y-0.5 ${link.hover}`}
+                className={`flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-base xl:text-lg font-bold text-slate-100 hover:text-white border border-transparent transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap ${link.hover}`}
               >
-                <span className="text-2xl">{link.icon}</span>
+                <span className="text-xl xl:text-2xl">{link.icon}</span>
                 {link.name}
               </a>
             </li>
           ))}
-          <li className="ml-2">
+          <li className="ml-1 xl:ml-2">
             <a
               href="#contact"
-              className="flex items-center gap-2 px-7 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-xl transition-all duration-200 shadow-lg shadow-indigo-600/25 hover:scale-105 active:scale-95"
+              className="flex items-center gap-2 px-5 xl:px-7 py-2.5 xl:py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-base xl:text-lg transition-all duration-200 shadow-lg shadow-indigo-600/25 hover:scale-105 active:scale-95 whitespace-nowrap"
             >
-              <HiMail className="text-2xl" />
+              <HiMail className="text-xl xl:text-2xl" />
               Contact
             </a>
           </li>
@@ -68,7 +68,8 @@ export default function Navbar() {
 
         {/* MOBILE TOGGLE */}
         <button
-          className="md:hidden text-3xl text-slate-200 focus:outline-none transition-colors hover:text-indigo-400"
+          aria-label="Toggle navigation menu"
+          className="lg:hidden text-3xl text-slate-200 focus:outline-none transition-colors hover:text-indigo-400"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <HiX /> : <HiMenu />}
@@ -76,29 +77,29 @@ export default function Navbar() {
       </div>
 
       {/* MOBILE MENU */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-[#0B1120]/95 backdrop-blur-xl border-b border-slate-800 transition-all duration-300 overflow-hidden ${
-        isOpen ? "max-h-[540px] opacity-100 py-6" : "max-h-0 opacity-0 py-0"
+      <div className={`lg:hidden absolute top-full left-0 w-full bg-[#0B1120]/98 backdrop-blur-xl border-b border-slate-800 transition-all duration-300 ${
+        isOpen ? "max-h-[calc(100vh-4.5rem)] opacity-100 py-4 overflow-y-auto shadow-2xl" : "max-h-0 opacity-0 py-0 overflow-hidden"
       }`}>
-        <ul className="flex flex-col gap-3 px-8">
+        <ul className="flex flex-col gap-2 px-5">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a
                 href={link.href}
-                className="flex items-center gap-4 text-slate-200 hover:text-white hover:bg-indigo-500/15 px-3 py-2.5 rounded-lg border-b border-slate-800/80 text-lg font-semibold transition-colors"
+                className="flex items-center gap-3.5 text-slate-200 hover:text-white hover:bg-indigo-500/15 px-3.5 py-2.5 rounded-xl border border-slate-800/80 text-base font-semibold transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <span className="p-2 bg-slate-800 rounded-lg text-xl text-indigo-400">{link.icon}</span>
+                <span className="p-2 bg-slate-800 rounded-lg text-lg">{link.icon}</span>
                 {link.name}
               </a>
             </li>
           ))}
-          <li className="pt-3">
+          <li className="pt-2">
             <a
               href="#contact"
-              className="flex items-center justify-center gap-3 w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-lg"
+              className="flex items-center justify-center gap-2.5 w-full py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-white font-bold text-base"
               onClick={() => setIsOpen(false)}
             >
-              <HiMail className="text-2xl" />
+              <HiMail className="text-xl" />
               Get in Touch
             </a>
           </li>
